@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SecTools — Cybersecurity Toolkit</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Syne:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+
+<style>
+  :root {
+    --bg:          #080d12;
+    --bg2:         #0d1520;
+    --bg3:         #111d2e;
+    --bg4:         #162035;
+    --border:      #1e3050;
+    --border2:     #243a5c;
+    --accent:      #00d4ff;
+    --accent2:     #0099cc;
+    --accent-glow: rgba(0,212,255,0.15);
+    --green:       #00ff88;
+    --green-bg:    rgba(0,255,136,0.08);
+    --yellow:      #ffd166;
+    --yellow-bg:   rgba(255,209,102,0.1);
+    --orange:      #ff8c42;
+    --red:         #ff4757;
+    --red-bg:      rgba(255,71,87,0.1);
+    --text:        #e2eaf5;
+    --text2:       #8fa8c8;
+    --text3:       #4a6a8a;
+    --mono:        'Share Tech Mono', monospace;
+    --sans:        'Syne', sans-serif;
+    --radius:      6px;
+    --radius-lg:   10px;
+
+    /* Mapeando variáveis usadas pelo HTML original */
+    --color-background-secondary: var(--bg3);
+    --color-background-info:      rgba(0,212,255,0.1);
+    --color-background-success:   var(--green-bg);
+    --color-background-warning:   var(--yellow-bg);
+    --color-background-danger:    var(--red-bg);
+    --color-border-primary:       var(--border2);
+    --color-border-secondary:     var(--border);
+    --color-border-tertiary:      #152030;
+    --color-border-info:          rgba(0,212,255,0.3);
+    --color-text-primary:         var(--text);
+    --color-text-secondary:       var(--text2);
+    --color-text-tertiary:        var(--text3);
+    --color-text-info:            var(--accent);
+    --color-text-success:         var(--green);
+    --color-text-warning:         var(--yellow);
+    --color-text-danger:          var(--red);
+    --font-mono:                  var(--mono);
+    --font-sans:                  var(--sans);
+    --border-radius-md:           var(--radius);
+    --border-radius-lg:           var(--radius-lg);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html, body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    min-height: 100vh;
+  }
+
+
+
+  /* ── WRAPPER ── */
+  .sec-wrapper {
+    position: relative;
+    z-index: 1;
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 2rem 1.5rem 4rem;
+  }
+
+
+
+  /* ── HEADER ── */
+  .sec-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 2rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid var(--border);
+    position: relative;
+  }
+  .sec-header::after {
+    content: '';
+    position: absolute;
+    bottom: -1px;
+    left: 0;
+    width: 120px;
+    height: 1px;
+    background: linear-gradient(90deg, var(--accent), transparent);
+  }
+  .header-icon {
+    width: 52px;
+    height: 52px;
+    background: var(--bg3);
+    border: 1px solid var(--border2);
+    border-radius: var(--radius);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 26px;
+    color: var(--accent);
+    box-shadow: 0 0 20px var(--accent-glow);
+    flex-shrink: 0;
+  }
+  .header-title {
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--text);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+  .header-title span { color: var(--accent); }
+  .header-sub {
+    font-size: 12px;
+    color: var(--text3);
+    font-family: var(--mono);
+    margin-top: 4px;
+    letter-spacing: 0.03em;
+  }
+  .header-badge {
+    margin-left: auto;
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--accent);
+    background: var(--accent-glow);
+    border: 1px solid rgba(0,212,255,0.2);
+    padding: 4px 10px;
+    border-radius: 3px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    flex-shrink: 0;
+    animation: pulse-badge 3s ease-in-out infinite;
+  }
+  @keyframes pulse-badge {
+    0%,100% { opacity:1; }
+    50% { opacity: 0.5; }
+  }
+
+  /* ── TABS ── */
+  .tab-bar {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 2rem;
+    flex-wrap: wrap;
+  }
+  .stab {
+    cursor: pointer;
+    padding: 8px 18px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text3);
+    background: transparent;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-family: var(--sans);
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    transition: all 0.2s;
+  }
+  .stab:hover {
+    color: var(--text2);
+    border-color: var(--border2);
+    background: var(--bg3);
+  }
+  .stab.on {
+    background: var(--accent-glow);
+    color: var(--accent);
+    border-color: rgba(0,212,255,0.35);
+    font-weight: 700;
+    box-shadow: 0 0 12px rgba(0,212,255,0.1);
+  }
+
+  /* ── SECTION LABELS ── */
+  .sec-label {
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--text3);
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    margin: 0 0 0.6rem;
+    font-family: var(--mono);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .sec-label::before {
+    content: '//';
+    color: var(--accent);
+  }
+
+  /* ── METRIC ROWS ── */
+  .mrow {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 0;
+    border-bottom: 1px solid #0e1e30;
+  }
+  .mlbl {
+    font-size: 13px;
+    color: var(--text);
+    flex: 1;
+    min-width: 0;
+    font-weight: 500;
+  }
+  .mhlp {
+    font-size: 11px;
+    color: var(--text3);
+    margin-top: 3px;
+    font-family: var(--mono);
+  }
+
+  /* ── SELECTS & INPUTS ── */
+  select, input[type="text"] {
+    background: var(--bg2);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 7px 10px;
+    font-size: 12px;
+    font-family: var(--mono);
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    appearance: none;
+    -webkit-appearance: none;
+  }
+  select {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%234a6a8a'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 8px center;
+    padding-right: 28px;
+  }
+  select:focus, input[type="text"]:focus {
+    border-color: rgba(0,212,255,0.4);
+    box-shadow: 0 0 0 3px rgba(0,212,255,0.08);
+    outline: none;
+  }
+  input[type="text"]::placeholder { color: var(--text3); }
+
+  /* ── BUTTONS ── */
+  button {
+    cursor: pointer;
+    background: var(--bg3);
+    color: var(--text2);
+    border: 1px solid var(--border2);
+    border-radius: var(--radius);
+    padding: 7px 14px;
+    font-size: 12px;
+    font-family: var(--sans);
+    font-weight: 600;
+    transition: all 0.2s;
+    letter-spacing: 0.03em;
+  }
+  button:hover {
+    background: var(--bg4);
+    color: var(--text);
+    border-color: rgba(0,212,255,0.3);
+  }
+  button[onclick="addRisk()"] {
+    background: rgba(0,212,255,0.08);
+    color: var(--accent);
+    border-color: rgba(0,212,255,0.25);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+  }
+  button[onclick="addRisk()"]:hover {
+    background: rgba(0,212,255,0.15);
+    box-shadow: 0 0 12px rgba(0,212,255,0.15);
+  }
+
+  /* ── CARD / PANEL ── */
+  .panel {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 1.25rem;
+    position: relative;
+  }
+  .panel::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, var(--accent), transparent 60%);
+    border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+    opacity: 0.5;
+  }
+
+  /* ── CVSS SCORE ── */
+  #cvss-score {
+    font-family: var(--mono);
+    font-weight: 700;
+    text-shadow: 0 0 30px currentColor;
+  }
+  #cvss-sev {
+    font-family: var(--mono);
+    font-size: 13px !important;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  /* ── RISK MATRIX ── */
+  .rcell {
+    width: 60px;
+    height: 60px;
+    border: 1px solid rgba(0,0,0,0.3) !important;
+    cursor: pointer;
+    font-size: 12px;
+    font-family: var(--mono);
+    text-align: center;
+    vertical-align: middle;
+    transition: all 0.15s;
+    position: relative;
+  }
+  .rcell:hover {
+    opacity: 0.85;
+    transform: scale(1.04);
+    z-index: 2;
+  }
+  .rdots {
+    position: absolute;
+    bottom: 2px;
+    right: 2px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2px;
+    max-width: 22px;
+    justify-content: flex-end;
+  }
+  .rdot { width: 5px; height: 5px; border-radius: 50%; }
+
+  /* ── RISK BADGE ── */
+  .rbadge {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px 10px;
+    border-radius: 3px;
+    font-size: 11px;
+    font-weight: 700;
+    font-family: var(--mono);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  /* ── MITRE ── */
+  .tactic-hdr {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 14px;
+    cursor: pointer;
+    border-radius: var(--radius);
+    transition: background 0.15s;
+  }
+  .tactic-hdr:hover { background: var(--bg4); }
+  .tactic-hdr .tactic-id {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--accent);
+    background: var(--accent-glow);
+    padding: 2px 8px;
+    border-radius: 3px;
+    border: 1px solid rgba(0,212,255,0.2);
+  }
+
+  .tech-row {
+    padding: 8px 14px;
+    border-radius: var(--radius);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 12px;
+    transition: background 0.12s;
+  }
+  .tech-row:hover { background: var(--bg4); }
+
+  /* ── SCROLLBAR ── */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--bg2); }
+  ::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 3px; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--accent2); }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeSlide {
+    from { opacity:0; transform: translateY(8px); }
+    to   { opacity:1; transform: translateY(0); }
+  }
+  #p-cvss, #p-risk, #p-mitre { animation: fadeSlide 0.3s ease both; }
+
+  /* ── OVERRIDES for inline styles ── */
+  [style*="color-text-info"] { color: var(--accent) !important; }
+</style>
+</head>
+<body>
+
+<div class="sec-wrapper">
+
+  <h2 class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);">SecTools — Ferramenta de Segurança da Informação com CVSS, Matriz de Riscos e MITRE ATT&CK</h2>
+
+  <!-- HEADER -->
+  <div class="sec-header">
+    <div class="header-icon">
+      <i class="ti ti-shield-lock"></i>
+    </div>
+    <div>
+      <p class="header-title">Sec<span>Tools</span></p>
+      <p class="header-sub">CVSS v3.1 · Matriz de Riscos · MITRE ATT&CK</p>
+    </div>
+    <div class="header-badge">● LIVE</div>
+  </div>
+
+  <!-- TABS -->
+  <div class="tab-bar">
+    <button class="stab on" onclick="showTab('cvss')"><i class="ti ti-bug"></i> CVSS v3.1</button>
+    <button class="stab" onclick="showTab('risk')"><i class="ti ti-chart-grid-dots"></i> Matriz de Riscos</button>
+    <button class="stab" onclick="showTab('mitre')"><i class="ti ti-sitemap"></i> MITRE ATT&CK</button>
+  </div>
+
+  <!-- ══════ CVSS ══════ -->
+  <div id="p-cvss">
+    <div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,280px);gap:1.5rem;">
+      <div>
+        <p class="sec-label">Métricas de Base</p>
+        <div class="mrow"><div class="mlbl">Vetor de Ataque<div class="mhlp">Como a vulnerabilidade é explorada</div></div><select id="av" onchange="calcCVSS()"><option value="N">Network (N)</option><option value="A">Adjacent (A)</option><option value="L">Local (L)</option><option value="P">Physical (P)</option></select></div>
+        <div class="mrow"><div class="mlbl">Complexidade do Ataque<div class="mhlp">Dificuldade para explorar</div></div><select id="ac" onchange="calcCVSS()"><option value="L">Low (L)</option><option value="H">High (H)</option></select></div>
+        <div class="mrow"><div class="mlbl">Privilégios Necessários<div class="mhlp">Nível de acesso requerido</div></div><select id="pr" onchange="calcCVSS()"><option value="N">None (N)</option><option value="L">Low (L)</option><option value="H">High (H)</option></select></div>
+        <div class="mrow"><div class="mlbl">Interação do Usuário<div class="mhlp">Requer ação de outra pessoa?</div></div><select id="ui" onchange="calcCVSS()"><option value="N">None (N)</option><option value="R">Required (R)</option></select></div>
+        <div class="mrow"><div class="mlbl">Escopo<div class="mhlp">Impacto além do componente vulnerável</div></div><select id="sc" onchange="calcCVSS()"><option value="U">Unchanged (U)</option><option value="C">Changed (C)</option></select></div>
+        <p class="sec-label" style="margin-top:1.25rem;">Impacto — CIA Triad</p>
+        <div class="mrow"><div class="mlbl">Confidencialidade<div class="mhlp">Impacto na privacidade dos dados</div></div><select id="c" onchange="calcCVSS()"><option value="N">None (N)</option><option value="L">Low (L)</option><option value="H">High (H)</option></select></div>
+        <div class="mrow"><div class="mlbl">Integridade<div class="mhlp">Impacto na confiabilidade dos dados</div></div><select id="i" onchange="calcCVSS()"><option value="N">None (N)</option><option value="L">Low (L)</option><option value="H">High (H)</option></select></div>
+        <div class="mrow" style="border-bottom:none;"><div class="mlbl">Disponibilidade<div class="mhlp">Impacto no acesso ao sistema</div></div><select id="a" onchange="calcCVSS()"><option value="N">None (N)</option><option value="L">Low (L)</option><option value="H">High (H)</option></select></div>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:1rem;">
+        <!-- Score -->
+        <div class="panel" style="text-align:center;">
+          <p style="margin:0 0 4px;font-size:10px;color:var(--text3);text-transform:uppercase;letter-spacing:0.12em;font-family:var(--mono);">// Pontuação CVSS</p>
+          <p style="margin:10px 0 4px;font-size:54px;font-weight:700;line-height:1;font-family:var(--mono);" id="cvss-score">0.0</p>
+          <p style="margin:0;font-size:13px;font-weight:700;font-family:var(--mono);letter-spacing:0.1em;text-transform:uppercase;" id="cvss-sev">Nenhuma</p>
+        </div>
+
+        <!-- CIA bars -->
+        <div class="panel">
+          <p style="margin:0 0 0.9rem;font-size:10px;font-weight:700;color:var(--text3);font-family:var(--mono);text-transform:uppercase;letter-spacing:0.1em;">// Impacto CIA</p>
+          <div id="cia-bars"></div>
+        </div>
+
+        <!-- Sub-scores -->
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+          <div class="panel" style="text-align:center;padding:0.9rem;">
+            <p style="margin:0;font-size:10px;color:var(--text3);font-family:var(--mono);text-transform:uppercase;">Explorab.</p>
+            <p style="margin:6px 0 0;font-size:22px;font-weight:700;font-family:var(--mono);color:var(--accent);" id="exp-score">0.00</p>
+          </div>
+          <div class="panel" style="text-align:center;padding:0.9rem;">
+            <p style="margin:0;font-size:10px;color:var(--text3);font-family:var(--mono);text-transform:uppercase;">ISC</p>
+            <p style="margin:6px 0 0;font-size:22px;font-weight:700;font-family:var(--mono);color:var(--accent);" id="isc-score">0.00</p>
+          </div>
+        </div>
+
+        <!-- Vector -->
+        <div class="panel" style="padding:0.9rem;">
+          <p style="margin:0 0 5px;font-size:10px;color:var(--text3);font-family:var(--mono);text-transform:uppercase;letter-spacing:0.1em;">// Vetor CVSS</p>
+          <p style="margin:0;font-family:var(--mono);font-size:11px;word-break:break-all;color:var(--accent);" id="cvss-vector">CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N</p>
+        </div>
+
+        <!-- Scale -->
+        <div class="panel" style="padding:0.9rem;">
+          <p style="margin:0 0 10px;font-size:10px;color:var(--text3);font-family:var(--mono);text-transform:uppercase;letter-spacing:0.1em;">// Escala de Severidade</p>
+          <div style="display:flex;flex-direction:column;gap:7px;">
+            <div style="display:flex;align-items:center;gap:8px;font-size:12px;font-family:var(--mono);color:var(--text2);"><span style="width:8px;height:8px;border-radius:2px;background:var(--green);flex-shrink:0;"></span>Baixa (0.1–3.9)</div>
+            <div style="display:flex;align-items:center;gap:8px;font-size:12px;font-family:var(--mono);color:var(--text2);"><span style="width:8px;height:8px;border-radius:2px;background:var(--yellow);flex-shrink:0;"></span>Média (4.0–6.9)</div>
+            <div style="display:flex;align-items:center;gap:8px;font-size:12px;font-family:var(--mono);color:var(--text2);"><span style="width:8px;height:8px;border-radius:2px;background:var(--orange);flex-shrink:0;"></span>Alta (7.0–8.9)</div>
+            <div style="display:flex;align-items:center;gap:8px;font-size:12px;font-family:var(--mono);color:var(--text2);"><span style="width:8px;height:8px;border-radius:2px;background:var(--red);flex-shrink:0;"></span>Crítica (9.0–10.0)</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════ RISK MATRIX ══════ -->
+  <div id="p-risk" style="display:none;">
+    <div style="display:grid;grid-template-columns:auto minmax(0,1fr);gap:2rem;align-items:start;">
+      <div>
+        <p class="sec-label">Matriz 5×5 — clique para selecionar</p>
+        <div style="display:flex;gap:8px;align-items:center;">
+          <div style="writing-mode:vertical-rl;transform:rotate(180deg);font-size:10px;color:var(--text3);text-align:center;white-space:nowrap;font-family:var(--mono);letter-spacing:0.05em;">Probabilidade</div>
+          <div>
+            <table id="risk-table" style="border-collapse:separate;border-spacing:2px;"></table>
+            <p style="text-align:center;font-size:10px;color:var(--text3);margin:6px 0 0;font-family:var(--mono);letter-spacing:0.05em;">Impacto</p>
+          </div>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:1rem;padding-left:22px;">
+          <span class="rbadge" style="background:var(--green-bg);color:var(--green);border:1px solid rgba(0,255,136,0.2);">Baixo 1–4</span>
+          <span class="rbadge" style="background:var(--yellow-bg);color:var(--yellow);border:1px solid rgba(255,209,102,0.2);">Médio 5–9</span>
+          <span class="rbadge" style="background:rgba(255,140,66,0.1);color:var(--orange);border:1px solid rgba(255,140,66,0.2);">Alto 10–19</span>
+          <span class="rbadge" style="background:var(--red-bg);color:var(--red);border:1px solid rgba(255,71,87,0.2);">Crítico 20–25</span>
+        </div>
+      </div>
+
+      <div>
+        <p class="sec-label">Adicionar Risco</p>
+        <div class="panel" style="margin-bottom:1rem;">
+          <div style="margin-bottom:0.8rem;">
+            <label style="font-size:11px;color:var(--text3);display:block;margin-bottom:5px;font-family:var(--mono);text-transform:uppercase;letter-spacing:0.06em;">Nome do Risco</label>
+            <input id="risk-name" type="text" placeholder="ex: Injeção SQL, Phishing..." style="width:100%;">
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:0.8rem;">
+            <div>
+              <label style="font-size:11px;color:var(--text3);display:block;margin-bottom:5px;font-family:var(--mono);text-transform:uppercase;letter-spacing:0.06em;">Probabilidade</label>
+              <select id="risk-prob" style="width:100%;"><option value="5">5 — Quase certo</option><option value="4">4 — Provável</option><option value="3" selected>3 — Possível</option><option value="2">2 — Improvável</option><option value="1">1 — Raro</option></select>
+            </div>
+            <div>
+              <label style="font-size:11px;color:var(--text3);display:block;margin-bottom:5px;font-family:var(--mono);text-transform:uppercase;letter-spacing:0.06em;">Impacto</label>
+              <select id="risk-imp" style="width:100%;"><option value="5">5 — Catastrófico</option><option value="4">4 — Crítico</option><option value="3" selected>3 — Moderado</option><option value="2">2 — Menor</option><option value="1">1 — Insignificante</option></select>
+            </div>
+          </div>
+          <button onclick="addRisk()" style="width:100%;">+ Adicionar à Matriz</button>
+        </div>
+        <p class="sec-label">Riscos Identificados</p>
+        <div id="risk-list"><p style="font-size:12px;color:var(--text3);font-family:var(--mono);">Nenhum risco adicionado ainda.</p></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════ MITRE ATT&CK ══════ -->
+  <div id="p-mitre" style="display:none;">
+    <input type="text" id="mitre-search" placeholder="// buscar táticas e técnicas..." oninput="filterMITRE()" style="width:100%;margin-bottom:1.25rem;">
+    <div id="mitre-list"></div>
+  </div>
+
+</div><!-- /.sec-wrapper -->
+
+<script>
+const tabs=['cvss','risk','mitre'];
+function showTab(name){
+  document.querySelectorAll('.stab').forEach((b,i)=>b.classList.toggle('on',tabs[i]===name));
+  tabs.forEach(p=>{
+    const el=document.getElementById('p-'+p);
+    if(el){
+      el.style.display=p===name?'block':'none';
+      if(p===name){ el.style.animation='none'; void el.offsetWidth; el.style.animation='fadeSlide 0.3s ease both'; }
+    }
+  });
+}
+tabs.forEach(p=>{const el=document.getElementById('p-'+p);if(el&&p!=='cvss')el.style.display='none';});
+
+function roundup(x){return Math.ceil(x*10)/10;}
+function calcCVSS(){
+  const AV={N:0.85,A:0.62,L:0.55,P:0.20}[document.getElementById('av').value];
+  const AC={L:0.77,H:0.44}[document.getElementById('ac').value];
+  const SC=document.getElementById('sc').value;
+  const PR=(SC==='U'?{N:0.85,L:0.62,H:0.27}:{N:0.85,L:0.50,H:0.15})[document.getElementById('pr').value];
+  const UI={N:0.85,R:0.62}[document.getElementById('ui').value];
+  const im={N:0,L:0.22,H:0.56};
+  const C=im[document.getElementById('c').value];
+  const I=im[document.getElementById('i').value];
+  const A=im[document.getElementById('a').value];
+  const ISCBase=1-(1-C)*(1-I)*(1-A);
+  let ISC=SC==='U'?6.42*ISCBase:7.52*(ISCBase-0.029)-3.25*Math.pow(ISCBase-0.02,15);
+  const Exp=8.22*AV*AC*PR*UI;
+  let score=0;
+  if(ISC>0)score=SC==='U'?roundup(Math.min(ISC+Exp,10)):roundup(Math.min(1.08*(ISC+Exp),10));
+  const sev=score===0?'Nenhuma':score<4?'Baixa':score<7?'Média':score<9?'Alta':'Crítica';
+  const clr={Nenhuma:'var(--text3)',Baixa:'var(--green)',Média:'var(--yellow)',Alta:'var(--orange)',Crítica:'var(--red)'};
+  document.getElementById('cvss-score').textContent=score.toFixed(1);
+  document.getElementById('cvss-score').style.color=clr[sev];
+  document.getElementById('cvss-sev').textContent=sev;
+  document.getElementById('cvss-sev').style.color=clr[sev];
+  document.getElementById('exp-score').textContent=Exp.toFixed(2);
+  document.getElementById('isc-score').textContent=Math.max(0,ISC).toFixed(2);
+  const ks=['av','ac','pr','ui','sc','c','i','a'];
+  const vs=ks.map(k=>document.getElementById(k).value);
+  document.getElementById('cvss-vector').textContent=`CVSS:3.1/AV:${vs[0]}/AC:${vs[1]}/PR:${vs[2]}/UI:${vs[3]}/S:${vs[4]}/C:${vs[5]}/I:${vs[6]}/A:${vs[7]}`;
+  const ciaN=['Confidencialidade','Integridade','Disponibilidade'];
+  const ciaK=['c','i','a'];
+  const ciaClr=['#00d4ff','#00ff88','#ffd166'];
+  document.getElementById('cia-bars').innerHTML=ciaK.map((k,idx)=>{
+    const val=im[document.getElementById(k).value];
+    const pct=Math.round(val/0.56*100);
+    return `<div style="margin-bottom:9px;"><div style="display:flex;justify-content:space-between;font-size:11px;margin-bottom:4px;font-family:var(--mono);"><span style="color:var(--text2)">${ciaN[idx]}</span><span style="font-weight:700;color:${ciaClr[idx]};">${document.getElementById(k).value}</span></div><div style="height:4px;background:var(--border);border-radius:2px;"><div style="height:4px;width:${pct}%;background:${ciaClr[idx]};border-radius:2px;transition:width 0.3s;box-shadow:0 0 6px ${ciaClr[idx]}55;"></div></div></div>`;
+  }).join('');
+}
+
+let risks=[];
+function riskLvl(s){
+  if(s<=4)  return{bg:'rgba(0,255,136,0.1)', text:'#00ff88', label:'Baixo'};
+  if(s<=9)  return{bg:'rgba(255,209,102,0.1)', text:'#ffd166', label:'Médio'};
+  if(s<=19) return{bg:'rgba(255,140,66,0.1)', text:'#ff8c42', label:'Alto'};
+  return    {bg:'rgba(255,71,87,0.12)', text:'#ff4757', label:'Crítico'};
+}
+function buildMatrix(){
+  const t=document.getElementById('risk-table');
+  let h='<tr><td style="width:22px;height:28px;"></td>';
+  for(let i=1;i<=5;i++)h+=`<td style="width:60px;height:28px;text-align:center;font-size:11px;color:var(--text3);font-family:var(--mono);font-weight:700;">${i}</td>`;
+  h+='</tr>';
+  for(let p=5;p>=1;p--){
+    h+=`<tr><td style="font-size:11px;color:var(--text3);text-align:center;font-family:var(--mono);font-weight:700;padding:0 4px;">${p}</td>`;
+    for(let i=1;i<=5;i++){
+      const s=p*i,c=riskLvl(s);
+      const dots=risks.filter(r=>r.p===p&&r.i===i).map(r=>`<span class="rdot" style="background:${c.text};" title="${r.name}"></span>`).join('');
+      h+=`<td class="rcell" style="background:${c.bg};color:${c.text};border-radius:4px;" onclick="selectCell(${p},${i})" title="P${p} × I${i} = ${s}"><div style="font-size:14px;font-weight:700;line-height:1.2;font-family:var(--mono);">${s}</div><div style="font-size:9px;letter-spacing:0.05em;">${c.label}</div><div class="rdots">${dots}</div></td>`;
+    }
+    h+='</tr>';
+  }
+  t.innerHTML=h;
+}
+function selectCell(p,i){document.getElementById('risk-prob').value=p;document.getElementById('risk-imp').value=i;document.getElementById('risk-name').focus();}
+function addRisk(){
+  const name=document.getElementById('risk-name').value.trim();
+  if(!name){document.getElementById('risk-name').focus();return;}
+  const p=parseInt(document.getElementById('risk-prob').value),i=parseInt(document.getElementById('risk-imp').value);
+  risks.push({name,p,i,id:Date.now()});
+  document.getElementById('risk-name').value='';
+  buildMatrix();renderRiskList();
+}
+function removeRisk(id){risks=risks.filter(r=>r.id!==id);buildMatrix();renderRiskList();}
+function renderRiskList(){
+  const el=document.getElementById('risk-list');
+  if(!risks.length){el.innerHTML='<p style="font-size:12px;color:var(--text3);font-family:var(--mono);">Nenhum risco adicionado ainda.</p>';return;}
+  const sorted=[...risks].sort((a,b)=>(b.p*b.i)-(a.p*a.i));
+  el.innerHTML=sorted.map(r=>{
+    const s=r.p*r.i,c=riskLvl(s);
+    return `<div style="display:flex;align-items:center;gap:8px;padding:9px 0;border-bottom:1px solid var(--border);"><span class="rbadge" style="background:${c.bg};color:${c.text};border:1px solid ${c.text}33;">${s} ${c.label}</span><span style="font-size:13px;flex:1;color:var(--text);">${r.name}</span><span style="font-size:10px;color:var(--text3);font-family:var(--mono);white-space:nowrap;">P${r.p}×I${r.i}</span><button onclick="removeRisk(${r.id})" style="padding:2px 8px;font-size:12px;color:var(--red);border-color:rgba(255,71,87,0.2);background:rgba(255,71,87,0.05);"><i class="ti ti-x"></i></button></div>`;
+  }).join('');
+}
+
+const mitre=[
+  {id:'TA0043',name:'Reconhecimento',desc:'Coleta de informações para planejar operações futuras',techs:[{id:'T1595',n:'Varredura Ativa'},{id:'T1592',n:'Coleta de Info do Host'},{id:'T1589',n:'Coleta de Identidade'},{id:'T1598',n:'Phishing para Informações'},{id:'T1596',n:'Busca em Fontes Abertas (OSINT)'}]},
+  {id:'TA0042',name:'Desenvolvimento de Recursos',desc:'Estabelecer infraestrutura para apoiar operações',techs:[{id:'T1583',n:'Aquisição de Infraestrutura'},{id:'T1584',n:'Comprometer Infraestrutura Existente'},{id:'T1587',n:'Desenvolver Capacidades'},{id:'T1588',n:'Obter Capacidades'},{id:'T1585',n:'Estabelecer Contas Falsas'}]},
+  {id:'TA0001',name:'Acesso Inicial',desc:'Técnicas para ganhar entrada no ambiente alvo',techs:[{id:'T1190',n:'Explorar Aplicação Pública'},{id:'T1566',n:'Phishing'},{id:'T1078',n:'Contas Válidas Comprometidas'},{id:'T1133',n:'Serviços Remotos Externos'},{id:'T1200',n:'Hardware de Suprimento'}]},
+  {id:'TA0002',name:'Execução',desc:'Executar código malicioso no sistema alvo',techs:[{id:'T1059',n:'Interpretadores de Comando e Script'},{id:'T1203',n:'Exploração para Execução no Cliente'},{id:'T1106',n:'API Nativa'},{id:'T1053',n:'Tarefas Agendadas/Jobs'},{id:'T1204',n:'Execução pelo Usuário'}]},
+  {id:'TA0003',name:'Persistência',desc:'Manter acesso mesmo após reinicializações ou mudanças',techs:[{id:'T1098',n:'Manipulação de Conta'},{id:'T1547',n:'Execução na Inicialização do Sistema'},{id:'T1543',n:'Criar ou Modificar Processo do Sistema'},{id:'T1574',n:'Sequestro de Fluxo de Execução'},{id:'T1136',n:'Criar Conta Nova'}]},
+  {id:'TA0004',name:'Escalação de Privilégios',desc:'Obter permissões de nível mais alto no sistema',techs:[{id:'T1548',n:'Abusar Mecanismo de Controle de Elevação'},{id:'T1134',n:'Manipulação de Token de Acesso'},{id:'T1068',n:'Exploração para Escalação de Privilégio'},{id:'T1055',n:'Injeção de Processo'},{id:'T1484',n:'Modificação de Política de Domínio'}]},
+  {id:'TA0005',name:'Evasão de Defesas',desc:'Evitar ser detectado por ferramentas de segurança',techs:[{id:'T1027',n:'Ofuscação de Arquivos ou Informações'},{id:'T1562',n:'Prejudicar Defesas (Desabilitar AV/EDR)'},{id:'T1070',n:'Remover Indicadores de Comprometimento'},{id:'T1036',n:'Mascaramento de Identidade'},{id:'T1497',n:'Evasão de Virtualização e Sandbox'}]},
+  {id:'TA0006',name:'Acesso a Credenciais',desc:'Roubar nomes de contas e senhas do sistema',techs:[{id:'T1110',n:'Força Bruta (Brute Force)'},{id:'T1555',n:'Credenciais de Gerenciadores de Senha'},{id:'T1212',n:'Exploração para Acesso a Credenciais'},{id:'T1056',n:'Captura de Input (Keylogging)'},{id:'T1003',n:'Dump de Credenciais do Sistema Operacional'}]},
+  {id:'TA0007',name:'Descoberta',desc:'Coletar informações sobre o ambiente interno da vítima',techs:[{id:'T1087',n:'Descoberta de Contas'},{id:'T1046',n:'Varredura de Serviços de Rede'},{id:'T1057',n:'Descoberta de Processos em Execução'},{id:'T1082',n:'Coleta de Informações do Sistema'},{id:'T1083',n:'Enumeração de Arquivos e Diretórios'}]},
+  {id:'TA0008',name:'Movimento Lateral',desc:'Mover-se entre sistemas dentro da rede comprometida',techs:[{id:'T1210',n:'Exploração de Serviços Remotos'},{id:'T1534',n:'Spearphishing Interno'},{id:'T1570',n:'Transferência Lateral de Ferramentas'},{id:'T1550',n:'Artefatos de Autenticação Alternativos'},{id:'T1021',n:'Uso de Serviços Remotos (RDP, SSH)'}]},
+  {id:'TA0009',name:'Coleta',desc:'Agregar dados de interesse para posterior exfiltração',techs:[{id:'T1560',n:'Arquivar Dados Coletados'},{id:'T1115',n:'Captura de Área de Transferência'},{id:'T1530',n:'Dados em Armazenamento em Nuvem'},{id:'T1213',n:'Dados de Repositórios Corporativos'},{id:'T1074',n:'Preparação e Staging de Dados'}]},
+  {id:'TA0011',name:'Comando e Controle (C2)',desc:'Comunicar-se com sistemas comprometidos e controlá-los',techs:[{id:'T1071',n:'Protocolo de Camada de Aplicação (HTTP/S)'},{id:'T1132',n:'Codificação de Dados no Canal C2'},{id:'T1001',n:'Ofuscação de Dados no Tráfego'},{id:'T1568',n:'Resolução Dinâmica de Infraestrutura'},{id:'T1105',n:'Transferência de Ferramentas de Entrada'}]},
+  {id:'TA0010',name:'Exfiltração',desc:'Roubar dados do ambiente da vítima para fora',techs:[{id:'T1048',n:'Exfiltração via Protocolo Alternativo'},{id:'T1041',n:'Exfiltração pelo Canal de C2'},{id:'T1567',n:'Exfiltração para Serviço Web (Cloud)'},{id:'T1029',n:'Transferência de Dados Agendada'},{id:'T1030',n:'Limitar Tamanho de Transferência'}]},
+  {id:'TA0040',name:'Impacto',desc:'Manipular, interromper ou destruir sistemas e dados',techs:[{id:'T1485',n:'Destruição de Dados'},{id:'T1486',n:'Ransomware — Dados Criptografados para Impacto'},{id:'T1490',n:'Inibir Recuperação do Sistema'},{id:'T1499',n:'Negação de Serviço (DoS/DDoS)'},{id:'T1529',n:'Desligamento e Reinicialização Forçada'}]}
+];
+
+let openTactics=new Set();
+function renderMITRE(filter=''){
+  const fl=filter.toLowerCase();
+  const filtered=mitre.map(t=>({...t,techs:t.techs.filter(tc=>!fl||t.name.toLowerCase().includes(fl)||tc.n.toLowerCase().includes(fl)||tc.id.toLowerCase().includes(fl))})).filter(t=>!fl||t.name.toLowerCase().includes(fl)||t.techs.length>0);
+  document.getElementById('mitre-list').innerHTML=filtered.map(t=>{
+    const isOpen=openTactics.has(t.id)||!!fl;
+    return `<div style="border:1px solid var(--border);border-radius:var(--radius-lg);margin-bottom:6px;overflow:hidden;background:var(--bg2);">
+      <div class="tactic-hdr" onclick="toggleTactic('${t.id}')">
+        <div style="display:flex;align-items:center;gap:10px;">
+          <span style="font-family:var(--mono);font-size:10px;color:var(--accent);background:rgba(0,212,255,0.1);padding:2px 9px;border-radius:3px;border:1px solid rgba(0,212,255,0.2);letter-spacing:0.04em;">${t.id}</span>
+          <span style="font-size:14px;font-weight:600;color:var(--text);">${t.name}</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;flex-shrink:0;">
+          <span style="font-size:11px;color:var(--text3);font-family:var(--mono);">${t.techs.length} técnicas</span>
+          <i class="ti ti-chevron-${isOpen?'up':'down'}" style="font-size:15px;color:var(--text3);"></i>
+        </div>
+      </div>
+      <div id="tb-${t.id}" style="display:${isOpen?'block':'none'};">
+        <p style="font-size:12px;color:var(--text2);margin:0;padding:4px 14px 10px;font-family:var(--mono);">${t.desc}</p>
+        <div style="border-top:1px solid var(--border);">
+          ${t.techs.map(tc=>`<div class="tech-row"><span style="font-family:var(--mono);font-size:10px;color:var(--text3);min-width:56px;flex-shrink:0;letter-spacing:0.03em;">${tc.id}</span><span style="width:4px;height:4px;border-radius:50%;background:var(--border2);flex-shrink:0;"></span><span style="color:var(--text);font-size:12px;">${tc.n}</span></div>`).join('')}
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+}
+function toggleTactic(id){openTactics.has(id)?openTactics.delete(id):openTactics.add(id);renderMITRE(document.getElementById('mitre-search').value);}
+function filterMITRE(){renderMITRE(document.getElementById('mitre-search').value);}
+
+calcCVSS();buildMatrix();renderRiskList();renderMITRE();
+</script>
+</body>
+</html>
